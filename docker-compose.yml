@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  sandbox-server:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - PORT=8080
+      - DEFAULT_IMAGE=ubuntu:22.04
+    restart: unless-stopped
